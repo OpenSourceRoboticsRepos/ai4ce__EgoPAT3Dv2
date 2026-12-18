@@ -1,0 +1,25 @@
+SEED: 1
+DATA:
+  DATA_ROOT: '/data/RGB_v2.hdf5'
+  ENHANCED: True
+  ENHANCED_ANNO: '/data/annotation_v2.hdf5'
+  DATA_LOADER:
+    BATCH_SIZE: 2
+    NUM_WORKERS: 3
+MODEL:
+  MODEL_NAME: 'egopat3dv2_v2only'
+  ARCH:
+    POINTCLOUD: False
+    RGB: True
+    RGB_BACKBONE: 'ConvNext_Tiny'
+    POS_ENCODING: None
+TRAINING:
+  NUM_EPOCHS: 15
+  OPTIMIZER: 'Adam'
+  LEARNING_RATE: 0.0001
+  DECAY_RATE: 1e-05
+  LOSS: 'RGB_Ori'
+TESTING:
+  SEEN: True
+  DATASET: '/data/RGB_v2.hdf5'
+  ENHANCED: True

@@ -1,0 +1,4 @@
+.git
+experiment/*
+!experiment/placeholder.txt
+**/__pycache__
